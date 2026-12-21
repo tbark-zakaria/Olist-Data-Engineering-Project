@@ -30,8 +30,10 @@ spark.conf.set("spark.sql.session.timeZone", "UTC")
 
 BUCKET = os.environ["OLIST_S3_BUCKET"]
 
-CLEAN_PATH = f"{BUCKET}/clean/"
-CURATED_PATH = f"{BUCKET}/curated/"
+
+CLEAN_PATH = f"s3://{BUCKET}/clean/"
+CURATED_PATH = f"s3://{BUCKET}/curated/"
+
 
 
 def read_clean(table_name):
