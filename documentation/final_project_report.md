@@ -93,8 +93,8 @@ An AWS Glue Workflow coordinates three crawlers and two PySpark ETL
 jobs through five triggers.
 
 ### 5.5 Architecture Diagram
+![Olist AWS Data Engineering Architecture](../architecture/olist_architecture.png)
 
-![Olist AWS Data Engineering Architecture](../architecture/olist_architecture.svg)
 
 The diagram summarizes the logical processing sequence from original
 Olist CSV data to curated analytical tables and Athena queries.
@@ -302,7 +302,8 @@ To prevent this:
 
 ### 7.5 Dimensional Model Diagram
 
-![Olist Dimensional Data Model](../architecture/olist_star_schema.svg)
+![Olist Dimensional Data Model](../architecture/olist_star_schema.png)
+
 
 The diagram illustrates the logical relationships between
 the two fact tables and six dimension tables.
