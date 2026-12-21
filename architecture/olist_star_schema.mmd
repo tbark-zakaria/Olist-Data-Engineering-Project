@@ -1,0 +1,33 @@
+
+flowchart LR
+    C["dim_customers<br/>PK: customer_id"]
+    P["dim_products<br/>PK: product_id"]
+    S["dim_sellers<br/>PK: seller_id"]
+    D["dim_date<br/>PK: date_key"]
+    CAT["dim_category<br/>PK: category_key"]
+    L["dim_location<br/>PK: location_key"]
+
+    FS["fact_sales<br/>PK: order_id + order_item_id<br/>112,650 rows"]
+    FP["fact_payments<br/>PK: order_id + payment_sequential<br/>103,886 rows"]
+
+    C -->|"customer_id"| FS
+    P -->|"product_id"| FS
+    S -->|"seller_id"| FS
+    D -->|"date_key"| FS
+    CAT -->|"category_key"| FS
+    L -->|"customer_location_key"| FS
+    L -->|"seller_location_key"| FS
+
+    C -->|"customer_id"| FP
+    D -->|"date_key"| FP
+    L -->|"customer_location_key"| FP
+
+    CAT -->|"category_key"| P
+    L -->|"customer_location_key"| C
+    L -->|"seller_location_key"| S
+
+    classDef fact fill:#DBF4E7,stroke:#258653,color:#155C38
+    classDef dimension fill:#DCEEFF,stroke:#2979B8,color:#153B5B
+
+    class FS,FP fact
+    class C,P,S,D,CAT,L dimension
