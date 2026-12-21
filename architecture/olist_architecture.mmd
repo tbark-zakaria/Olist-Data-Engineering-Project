@@ -1,0 +1,39 @@
+
+flowchart LR
+    A["Olist Dataset<br/>10 CSV Sources"]
+    B["Amazon S3<br/>RAW Layer"]
+    C["AWS Glue<br/>RAW Crawler"]
+    D["AWS Glue PySpark<br/>RAW to CLEAN Job"]
+    E["Amazon S3<br/>CLEAN Layer<br/>10 Parquet Datasets"]
+    F["AWS Glue<br/>CLEAN Crawler"]
+    G["AWS Glue PySpark<br/>CLEAN to CURATED Job"]
+    H["Amazon S3<br/>CURATED Layer<br/>6 Dimensions + 2 Facts"]
+    I["AWS Glue<br/>CURATED Crawler"]
+    J["Amazon Athena<br/>SQL Analytics & Validation"]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    I --> J
+
+    W["AWS Glue Workflow<br/>5 Triggers"]
+    W -.-> C
+    W -.-> D
+    W -.-> F
+    W -.-> G
+    W -.-> I
+
+    classDef source fill:#E8EDF3,stroke:#52677E,color:#172B44
+    classDef storage fill:#DCEEFF,stroke:#2979B8,color:#153B5B
+    classDef process fill:#FFF0D9,stroke:#C77D20,color:#663C0A
+    classDef analytics fill:#DBF4E7,stroke:#258653,color:#155C38
+
+    class A source
+    class B,E,H storage
+    class C,D,F,G,I,W process
+    class J analytics;
