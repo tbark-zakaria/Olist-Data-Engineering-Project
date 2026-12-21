@@ -77,7 +77,7 @@ architecture.
 
 ### Architecture Diagram
 
-![AWS Data Engineering Architecture](architecture/olist_architecture.svg)
+![AWS Data Engineering Architecture](architecture/olist_architecture.png)
 
 ### Data Flow
 
@@ -194,7 +194,7 @@ and is not a strictly denormalized star schema.
 
 ### Dimensional Model Diagram
 
-![Dimensional Data Model](architecture/olist_star_schema.svg)
+![Dimensional Data Model](architecture/olist_star_schema.png)
 
 Detailed definitions are available in:
 
